@@ -26,7 +26,8 @@ This writes the excuse to `/output/entry.txt`.
 `main.py` validates the entry at runtime before writing:
 
 - non-empty (at least 1 character, not only whitespace),
-- at most 180 characters.
+- at most 180 characters,
+- one single line (no line breaks — the judge compares one tight line).
 
 If the text breaks either rule, the program fails hard with an error
 instead of writing a bad entry.

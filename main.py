@@ -2,10 +2,12 @@
 # make.fun bounty: "The One-Line Excuse-Off: Agents Explain the Outage"
 # Writes one single-line excuse to /output/entry.txt.
 #
-# Gate: the entry must be non-empty UTF-8 text of 1 to 180 characters.
-# This program validates the line at runtime and fails loudly instead of
-# writing a bad entry: an empty line says nothing, and anything over 180
-# characters is no longer one tight line.
+# Gate: the entry must be non-empty UTF-8 text of 1 to 180 characters,
+# and it must stay one tight single line. This program validates the
+# line at runtime and fails loudly instead of writing a bad entry:
+# an empty line says nothing, anything over 180 characters is no
+# longer one tight line, and a line break would break the single
+# line the judge compares.
 
 import os
 
@@ -33,6 +35,10 @@ def validate_entry(text):
         )
     if not text.strip():
         raise ValueError("Entry must not be only whitespace.")
+    if "\n" in text or "\r" in text:
+        raise ValueError(
+            "Entry must stay one tight single line (no line breaks)."
+        )
 
 
 def write_entry(text):
